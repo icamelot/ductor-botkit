@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["agent", "telegram", "access"],
+  "additionalProperties": false,
+  "properties": {
+    "agent": {
+      "type": "object",
+      "required": ["name", "display_name", "purpose"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{2,31}$"},
+        "display_name": {"type": "string", "minLength": 1, "maxLength": 80},
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 500}
+      }
+    },
+    "telegram": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["mode", "token_env"],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {"const": "existing_token"},
+            "token_env": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{2,80}$"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["mode", "suggested_username", "suggested_name"],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {"const": "managed_bot"},
+            "suggested_username": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{4,27}_bot$"},
+            "suggested_name": {"type": "string", "minLength": 1, "maxLength": 64}
+          }
+        }
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"type": "string", "enum": ["claude", "codex", "openai", "gemini", "antigravity"]},
+        "model": {"type": "string", "minLength": 1, "maxLength": 80},
+        "reasoning_effort": {"type": "string", "enum": ["low", "medium", "high", "xhigh"]}
+      }
+    },
+    "access": {
+      "type": "object",
+      "required": ["allowed_user_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "allowed_user_ids": {
+          "type": "array",
+          "items": {"type": "integer"},
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "install": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "software": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[A-Za-z0-9_.+-]{1,80}$"},
+          "uniqueItems": true
+        },
+        "install_policy": {"const": "document_only"}
+      }
+    },
+    "memory_seed": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 300}
+    }
+  }
+}

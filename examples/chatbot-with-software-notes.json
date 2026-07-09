@@ -1,0 +1,18 @@
+{
+  "agent": {
+    "name": "software_note_helper",
+    "display_name": "Software Note Helper",
+    "purpose": "Create a bot that records required system software."
+  },
+  "telegram": {
+    "mode": "existing_token",
+    "token_env": "SOFTWARE_NOTE_HELPER_BOT_TOKEN"
+  },
+  "access": {
+    "allowed_user_ids": [7739164762]
+  },
+  "software": {
+    "requirements": ["graphviz"],
+    "install_policy": "document_only"
+  }
+}

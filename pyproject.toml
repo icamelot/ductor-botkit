@@ -1,0 +1,10 @@
+[project]
+name = "ductor-botkit"
+version = "0.1.0"
+description = "JSON-constrained toolkit for creating Ductor bots"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.22"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

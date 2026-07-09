@@ -1,0 +1,17 @@
+{
+  "agent": {
+    "name": "skilled_helper",
+    "display_name": "Skilled Helper",
+    "purpose": "Create a basic bot with selected catalog skills."
+  },
+  "telegram": {
+    "mode": "existing_token",
+    "token_env": "SKILLED_HELPER_BOT_TOKEN"
+  },
+  "access": {
+    "allowed_user_ids": [7739164762]
+  },
+  "skills": {
+    "install": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "agent": {
+    "name": "basic_helper",
+    "display_name": "Basic Helper",
+    "purpose": "Have a basic conversation with the user."
+  },
+  "telegram": {
+    "mode": "existing_token",
+    "token_env": "BASIC_HELPER_BOT_TOKEN"
+  },
+  "access": {
+    "allowed_user_ids": [7739164762]
+  }
+}

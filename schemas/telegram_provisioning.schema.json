@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["mode", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "mode": {"type": "string", "enum": ["existing_token", "managed_bot"]},
+    "status": {"type": "string", "enum": ["validated", "waiting_for_user", "created", "failed"]},
+    "bot_id": {"type": "integer"},
+    "username": {"type": "string"},
+    "token_stored": {"type": "boolean"},
+    "error_code": {"type": "string"}
+  }
+}

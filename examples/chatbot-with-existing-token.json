@@ -1,0 +1,19 @@
+{
+  "agent": {
+    "name": "token_helper",
+    "display_name": "Token Helper",
+    "purpose": "Use an existing Telegram bot token."
+  },
+  "telegram": {
+    "mode": "existing_token",
+    "token_env": "TOKEN_HELPER_BOT_TOKEN"
+  },
+  "runtime": {
+    "provider": "codex",
+    "model": "gpt-5.5",
+    "reasoning_effort": "high"
+  },
+  "access": {
+    "allowed_user_ids": [7739164762]
+  }
+}

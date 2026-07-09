@@ -1,0 +1,15 @@
+{
+  "agent": {
+    "name": "managed_helper",
+    "display_name": "Managed Helper",
+    "purpose": "Create a new Telegram managed bot for basic conversation."
+  },
+  "telegram": {
+    "mode": "managed_bot",
+    "suggested_username": "managed_helper_bot",
+    "suggested_name": "Managed Helper"
+  },
+  "access": {
+    "allowed_user_ids": [7739164762]
+  }
+}
